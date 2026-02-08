@@ -1,0 +1,61 @@
+<html>
+	<head>
+<title>Problem1:CE Loss</title>
+		<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+	</head>
+<body>
+<h3>Derive the Gradient Descent for Cross Entropy loss for multiclass classification.</h3>
+
+<br>
+		<b>Derivation:</b><br>
+The Softmax function is defined as :
+$$p_k = \frac{e^{z_k}}{\Sigma{e^{z_i}}}$$
+
+And the loss function for cross entropy is this :
+
+$$L = -\Sigma{y_i * \log(p_i)}$$
+
+For a specific class say at index k the values of y_i would be 1 at i = k and 0 everywhere else so the loss for that class would become:
+
+$$L = -{y_k} * log(p_k)$$
+$$y_k = 1  $$
+$$ \therefore L = -log(p_k)$$
+
+For the gradient of Loss w.r.t z we have :
+$$\frac{\partial{L}}{\partial{z}} = \frac{\partial{L}}{\partial{p_k}}* \frac{\partial{p_k}}{\partial{z}}$$
+
+$$\frac{\partial{L}}{\partial{p_k}} = -\frac{1}{p_k} $$
+
+For the second differential we have two options i.e.
+<ol type="1">
+<li>When i = k</li>
+<li>When i != k</li>
+</ol>
+
+		<b>Case 1 : i = k</b>
+$$\frac{\partial{p_k}}{\partial{z}} = \frac{e^{z_k}*\Sigma{e^{z_i}} - e^{2z_k}}{\Sigma{e^{z_i}} * \Sigma{e^{z_i}}}$$
+
+$$\therefore \frac{\partial{p_k}}{\partial{z}}  = p_k (1 - p_k) $$
+
+
+<b>Case 2 : i != k</b>
+
+$$
+\frac{\partial{p_k}}{\partial{z}} = -p_i * p_k
+$$
+
+for case 1 :
+		$$\frac{\partial{L}}{\partial{z_k}} = p_k - 1$$
+		Note that y_i is 1 for i = k
+		<br>
+for case 2 :
+		$$\frac{\partial{L}}{\partial{z_i}} = p_i$$
+Note that y_i is 0 for i !=k
+
+		$$\therefore \frac{\partial{L}}{\partial{z}} = p_i - y_i$$
+</body>
+
+
+</html>
+
